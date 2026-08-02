@@ -22,6 +22,7 @@
 #include "stm32f1xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "key.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -185,9 +186,9 @@ void SysTick_Handler(void)
   /* USER CODE BEGIN SysTick_IRQn 0 */
 
   /* USER CODE END SysTick_IRQn 0 */
-  HAL_IncTick();
+    HAL_IncTick();
   /* USER CODE BEGIN SysTick_IRQn 1 */
-
+  KEY_Scan();   /* scan + debounce keys, 1 ms period */
   /* USER CODE END SysTick_IRQn 1 */
 }
 
