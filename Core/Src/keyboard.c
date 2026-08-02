@@ -9,6 +9,12 @@
   *              - Keyboard_PeriodicHandler() : poll the key edges from key.c
   *                                             and send keystrokes on press
   *              - Keyboard_Send()            : low-level 8-byte report send
+  *
+  *            Logical-key / keyboard-command mapping:
+  *              KEY_COPY  -> Ctrl+C (copy)
+  *              KEY_PASTE -> Ctrl+V (paste)
+  *              KEY_F2    -> F2
+  *              KEY_F1    -> F1
   ******************************************************************************
   */
 /* USER CODE END Header */

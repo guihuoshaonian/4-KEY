@@ -4,8 +4,11 @@
   * @file    : key.c
   * @brief   : Key (button) detection driver implementation
   *
-  *            - Reads 4 buttons: PA5 (Copy), PA6 (Paste), PA7 (F2), PB0 (F1).
-  *            - Buttons are active-LOW.
+  *            - Reads 4 buttons (active-LOW):
+  *                KEY_COPY  -> PB0
+  *                KEY_PASTE -> PA7
+  *                KEY_F2    -> PA6
+  *                KEY_F1    -> PA5
   *            - KEY_Scan() must be called from the SysTick interrupt (1 ms).
   *            - Debounce: a press is confirmed only after being continuously
   *              held for KEY_DEBOUNCE_MS (10 ms).

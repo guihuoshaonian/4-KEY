@@ -4,8 +4,12 @@
   * @file    : key.h
   * @brief   : Key (button) detection driver header
   *
-  *            Detects 4 input buttons: PA5 (Copy), PA6 (Paste),
-  *            PA7 (F2), PB0 (F1).
+  *            Detects 4 input buttons (active-LOW) with the following
+  *            logical-key / physical-pin mapping:
+  *              KEY_COPY  -> PB0
+  *              KEY_PASTE -> PA7
+  *              KEY_F2    -> PA6
+  *              KEY_F1    -> PA5
   *
   *            Buttons are active-LOW (pressed reads 0 on the pin).
   *
@@ -42,10 +46,10 @@ extern "C" {
   */
 typedef enum
 {
-  KEY_COPY  = 0,    /* PA5 -> Copy  (highest priority) */
-  KEY_PASTE,        /* PA6 -> Paste */
-  KEY_F2,           /* PA7 -> F2 */
-  KEY_F1,           /* PB0 -> F1    (lowest priority) */
+  KEY_COPY  = 0,    /* PB0 -> Copy  (highest priority) */
+  KEY_PASTE,        /* PA7 -> Paste */
+  KEY_F2,           /* PA6 -> F2 */
+  KEY_F1,           /* PA5 -> F1    (lowest priority) */
   KEY_MAX
 } KeyId_t;
 
@@ -54,18 +58,23 @@ typedef enum
 /* Exported constants --------------------------------------------------------*/
 /* USER CODE BEGIN EC */
 
-/* Key pin mapping (pins already configured as input pull-up in MX_GPIO_Init) */
-#define KEY_COPY_PORT   GPIOA
-#define KEY_COPY_PIN    GPIO_PIN_5
+/* Key pin mapping (pins already configured as input pull-up in MX_GPIO_Init).
+   Logical-key <-> physical-pin mapping:
+     KEY_COPY  -> PB0
+     KEY_PASTE -> PA7
+     KEY_F2    -> PA6
+     KEY_F1    -> PA5  */
+#define KEY_COPY_PORT   GPIOB
+#define KEY_COPY_PIN    GPIO_PIN_0
 
 #define KEY_PASTE_PORT  GPIOA
-#define KEY_PASTE_PIN   GPIO_PIN_6
+#define KEY_PASTE_PIN   GPIO_PIN_7
 
 #define KEY_F2_PORT     GPIOA
-#define KEY_F2_PIN      GPIO_PIN_7
+#define KEY_F2_PIN      GPIO_PIN_6
 
-#define KEY_F1_PORT     GPIOB
-#define KEY_F1_PIN      GPIO_PIN_0
+#define KEY_F1_PORT     GPIOA
+#define KEY_F1_PIN      GPIO_PIN_5
 
 /* Debounce time: a press is confirmed only when held for this many ms
    continuously. SysTick fires every 1 ms, so this equals the scan count. */
