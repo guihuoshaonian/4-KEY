@@ -1,0 +1,35 @@
+# ============================================
+# 适用于：STM32CubeMX + CMake (纯GCC工具链)
+# 说明：只屏蔽编译垃圾和本地缓存，保留所有源码和构建脚本
+# ============================================
+
+# 1. 编译中间文件与最终固件（由 arm-none-eabi-gcc 产生）
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.sym
+*.crf
+
+# 2. CMake 构建目录（如果你在根目录 mkdir build 并编译）
+build/
+cmake-build-*/          # 部分 IDE（如CLion）默认构建目录
+
+# 3. CMake 在根目录产生的缓存文件（如果有）
+/CMakeCache.txt
+/CMakeFiles/
+/cmake_install.cmake
+/Makefile               # 如果 CubeMX 生成的 CMake 后端是 Make，根目录下误生成则忽略
+/compile_commands.json  # 编译数据库，本地调试用，无需上传
+
+# 4. 用户本地的 CMake 预设配置（非工程自带的预设）
+CMakeUserPresets.json
+
+# 5. 操作系统临时文件（防止误传）
+.DS_Store
+Thumbs.db
+*.swp
+*~
