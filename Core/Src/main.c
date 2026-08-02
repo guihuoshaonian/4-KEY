@@ -26,6 +26,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "key.h"
+#include "keyboard.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -89,19 +90,21 @@ int main(void)
     /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_USB_DEVICE_Init();
-  /* USER CODE BEGIN 2 */
-  KEY_Init();   /* init key detection before scanning starts */
+    /* USER CODE BEGIN 2 */
+  KEY_Init();             /* init key detection before scanning starts */
+  Keyboard_Init();        /* init USB keyboard driver */
   /* USER CODE END 2 */
 
-  /* Infinite loop */
+    /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
     /* USER CODE END WHILE */
-
-    /* USER CODE BEGIN 3 */
+        /* USER CODE BEGIN 3 */
+    Keyboard_PeriodicHandler();   /* poll key edges and send keystrokes */
+    HAL_Delay(1);                 /* pace the main loop (~1 ms per tick) */
+    /* USER CODE END 3 */
   }
-  /* USER CODE END 3 */
 }
 
 /**

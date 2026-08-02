@@ -138,6 +138,7 @@ void KEY_Scan(void)
   /*    Because KeyId order == priority order, the lowest index that is     */
   /*    pressed wins.                                                       */
   /* --------------------------------------------------------------------- */
+  //扫描没有按键冲突结论，而是以检测到最高优先级的为准
   for (i = 0u; i < KEY_MAX; i++)
   {
     if (rawActive[i] == 1u)
